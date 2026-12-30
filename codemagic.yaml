@@ -6,9 +6,12 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Build debug APK
+      - name: Unzip and build APK
         script: |
+          unzip -o plus249.zip -d project_src
+          cd $(dirname $(find project_src -name gradlew | head -n 1))
           chmod +x ./gradlew
           ./gradlew assembleDebug
+          find . -name "*.apk" -exec cp {} $CM_BUILD_DIR/app-debug.apk \;
     artifacts:
-      - app/build/outputs/**/*.apk
+      - app-debug.apk
