@@ -2,16 +2,16 @@ workflows:
   android-workflow:
     name: Android Workflow
     max_build_duration: 60
-    
     environment:
       java: 17
     scripts:
       - name: Unzip and build APK
         script: |
+          set -e
           unzip -o plus249.zip -d project_src
-          cd $(dirname $(find project_src -name gradlew | head -n 1))
-          chmod +x ./gradlew
+          cd project_src
+          ls -la
+          chmod +x gradlew
           ./gradlew assembleDebug
-          find . -name "*.apk" -exec cp {} $CM_BUILD_DIR/app-debug.apk \;
     artifacts:
-      - app-debug.apk
+      - project_src/app/build/outputs/**/*.apk
