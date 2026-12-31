@@ -11,7 +11,7 @@ workflows:
           unzip -o plus249.zip -d project_src
           cd project_src
           ls -la
-          gradle wrapper --gradle-version 8.7
+          gradle wrapper --gradle-version 9.3.1 
           chmod +x gradlew
           ./gradlew assembleDebug
     artifacts:
